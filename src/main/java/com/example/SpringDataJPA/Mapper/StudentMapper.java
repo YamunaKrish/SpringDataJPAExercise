@@ -11,7 +11,7 @@ public class StudentMapper {
         if (student == null) return null;
 
         StudentResponseDTO dto = new StudentResponseDTO();
-        dto.setId(student.getId());
+       // dto.setId(student.getId());
         dto.setName(student.getName());
         dto.setEmail(student.getEmail());
         dto.setAge(student.getAge());

@@ -6,19 +6,19 @@ import java.time.LocalDate;
 
 @Data
 public class StudentResponseDTO {
-    int id;
+    //int id;
     String name;
     String email;
     int age;
     LocalDate enrollerDate;
 
-    public int getId() {
-        return id;
-    }
+//    public int getId() {
+//        return id;
+//    }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+//    public void setId(int id) {
+//        this.id = id;
+//    }
 
     public String getName() {
         return name;

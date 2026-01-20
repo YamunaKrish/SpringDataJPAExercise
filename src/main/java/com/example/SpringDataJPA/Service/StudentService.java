@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -28,12 +29,13 @@ public class StudentService {
     }
 
     public List<StudentResponseDTO> getAllStudents() {
-        return studentRepository.findAll()
+       return studentRepository.findAll()
                 .stream()
-                .filter(m->m.getAge()>21)
+
                 .map(studentMapper::toDTO)
 
                 .collect(Collectors.toList());
+
     }
 
 public String addStudent(StudentRequestDTO studentRequestDTO){
@@ -48,6 +50,48 @@ public String addStudent(StudentRequestDTO studentRequestDTO){
 
 }
 
+    public String updateStudent(int id, Student student) {
+        Optional<Student> res = studentRepository.findById(id);
+        if (res.isPresent()) {
+            Student s = res.get();
+            s.setId(id);
+            s.setName(student.getName());
+            s.setEmail(student.getEmail());
+            s.setAge(student.getAge());
+            s.setEnrollerDate(student.getEnrollerDate());
+            studentRepository.save(s);
+
+
+            return "Student updated successfully!";
+        } else {
+            return "Student not found with id: " + id;
+        }
+    }
+
+    public String updatefield(int id, Student student){
+        Optional<Student> res = studentRepository.findById(id);
+        if (res.isPresent()) {
+            Student s = res.get();
+            s.setId(id);
+            s.setEnrollerDate(student.getEnrollerDate());
+            studentRepository.save(s);
+            return "Student updated successfully!";
+        } else {
+            return "Student not found with id: " + id;
+        }
+    }
+
+
+    public String deletestudent(int id){
+        Optional<Student> res= studentRepository.findById(id);
+        if(res.isPresent()){
+            studentRepository.deleteById(id);
+            return "successfully deleted";
+        }
+        else{
+            return " id not found";
+        }
+    }
 
 
 }
